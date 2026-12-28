@@ -2,11 +2,39 @@
 
 把長文、研究筆記或課程做成一份離線 HTML。讀者能操作圖表、先猜再看、翻卡自測，並在總複習重做沒記住的題目。內建繁體中文介面、深色模式與手機分頁。
 
+![量子狀態向量互動圖預覽。角度為 53.13° 時，兩個分量的平方分別為 0.36 和 0.64。](docs/state-vector.png)
+
+*互動文章的靜態截圖。在原文中，拖動滑桿或選擇預設狀態，左側向量和右側比例條會同步改變。想親手操作？可以先[試跑平均數與中位數範例](#試跑範例)。*
+
 ## 安裝
 
-把整個 [explorable](explorable) 資料夾放進 Claude Code 的 `~/.claude/skills/`，或支援 SKILL.md 的工具所指定的技能目錄。已有同名技能時，請先備份。重新載入工具後可以這樣提問：
+Explorable 採用 [Agent Skills](https://agentskills.io/) 格式。只要 AI 工具能讀取專案檔案、執行 Python 3.10 以上版本，就能依照技能說明產生離線 HTML。
 
-> 用 explorable 解釋平均數和中位數。讓我換掉最大的一筆數字，觀察兩者的變化，最後用兩張卡片考我。
+1. [下載 ZIP](https://github.com/banelin8814/explorable/archive/refs/heads/main.zip) 並解壓縮。找到內含 `SKILL.md`、`scripts/` 和 `assets/` 的 [explorable 資料夾](./explorable/)。
+2. 依下表選一個位置，將**整個 explorable 資料夾**複製進去。目錄不存在時可自行建立，已有同名技能請先備份。
+3. 重新載入工具或開啟新對話，試試下方的提示詞。
+
+| AI 工具（點選查看官方說明） | 個人安裝，所有專案共用 | 只在目前專案使用 |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/` | `.agents/skills/` |
+| [Cursor](https://cursor.com/docs/context/skills) | `~/.agents/skills/` | `.agents/skills/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.agents/skills/` | `.agents/skills/` |
+| [GitHub Copilot（VS Code 的 Copilot 模式）](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | `~/.copilot/skills/` | `.github/skills/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `.claude/skills/` |
+
+`~` 代表使用者家目錄，專案路徑從專案根目錄算起。若你在同一台電腦上使用 Codex、Cursor 和 Gemini CLI，只需放一份，確認檔案位置為 `~/.agents/skills/explorable/SKILL.md`。
+
+### 試試這句提示詞
+
+> 用 explorable 解釋平均數和中位數。讓我換掉最大的一筆數字，觀察兩者的變化，最後用兩張卡片考我。請產生可離線開啟的 HTML。
+
+### 其他 AI 工具
+
+如果工具不會自動載入技能，把 `explorable/` 放在工作區根目錄，直接指定說明檔。
+
+> 請先讀取 `explorable/SKILL.md` 和 `explorable/references/components.md`，依照說明把我的筆記改寫成互動文章，再用 `explorable/scripts/build.py` 組裝成離線 HTML。
+
+若工具只能聊天，請讓它依照你提供的技能說明與元件文件產生 `.src.html` 原始碼，再在本機依照下方指令組裝。
 
 ## 試跑範例
 
