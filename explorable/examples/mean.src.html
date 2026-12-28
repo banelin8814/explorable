@@ -1,0 +1,25 @@
+<!-- explorable
+title: 一筆大訂單，讓平均值翻倍
+kicker: 統計入門 · 示意資料
+lede: 五筆訂單中，四筆金額完全沒變。切換第五筆，看看哪個數字比較能代表一般訂單。
+id: mean-median
+-->
+<section class="sec" id="s1" data-title="平均數與中位數">
+<h2><span class="n">01</span>排在中間的訂單還是 30 元</h2>
+<p class="ask">把最大的一筆從 50 元改成 200 元，兩種統計量各會改變多少？</p>
+<p>平均數是總金額除以筆數。中位數要先把金額從小排到大，這裡取第三筆。</p>
+<figure class="fig" data-kind="switch" data-state="size=small">
+<div class="fig-bar"><span class="name">五筆訂單</span><span class="hint">單位為元</span></div>
+<div class="fig-body">
+<div class="ctl"><div class="seg" data-var="size"><button data-val="small">原訂單</button><button data-val="large">換成大單</button></div></div>
+<p>10　20　<strong>30</strong>　40　<span data-when="size=small">50</span><span data-when="size=large">200</span></p>
+<p data-when="size=small">平均數 150 ÷ 5 = <b>30</b> 元</p>
+<p data-when="size=large">平均數 300 ÷ 5 = <b>60</b> 元</p>
+<p>中位數 <b>30</b> 元</p>
+</div>
+<figcaption><span class="try">切換最後一筆，留意第三筆。</span>總額翻倍，第三筆的金額和位置都沒變。</figcaption>
+</figure>
+<div class="cards">
+<div class="card" data-id="average"><p class="q">總額增加 150 元，平均數增加多少？</p><div class="a">增加 30 元。把增加的 150 元平分給五筆。</div></div>
+<div class="card" data-id="median"><p class="q">為什麼中位數沒變？</p><div class="a">改變的是最大的一筆，排序後第三筆仍然是 30 元。</div></div>
+</div></section>

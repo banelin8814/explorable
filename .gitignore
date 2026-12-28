@@ -1,0 +1,10 @@
+.DS_Store
+.gstack/
+.env
+.env.*
+node_modules/
+__pycache__/
+*.pyc
+*.log
+explorable/demo.html
+explorable/export/
